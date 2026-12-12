@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    volumes:
+      - .:/workspace
+      - gradle-cache:/home/vscode/.gradle
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bookmanagement
+      SPRING_DATASOURCE_USERNAME: bookmanagement
+      SPRING_DATASOURCE_PASSWORD: bookmanagement
+
+  app-runtime:
+    build:
+      context: .
+      target: runtime
+    profiles: ["runtime"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bookmanagement
+      SPRING_DATASOURCE_USERNAME: bookmanagement
+      SPRING_DATASOURCE_PASSWORD: bookmanagement
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: bookmanagement
+      POSTGRES_USER: bookmanagement
+      POSTGRES_PASSWORD: bookmanagement
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  gradle-cache:
+  postgres-data:
