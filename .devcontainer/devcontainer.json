@@ -1,0 +1,15 @@
+{
+  "name": "ct.bookmanagement",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "JetBrains.kotlin-server",
+        "vscjava.vscode-gradle"
+      ]
+    }
+  }
+}
